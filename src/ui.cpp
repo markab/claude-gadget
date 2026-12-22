@@ -21,6 +21,7 @@
 #define COL_OK        lv_color_hex(0x5DB075)
 
 static lv_obj_t *tv;
+static const int USAGE_TILE = 1, FIRST_SETTINGS_TILE = 2;
 
 // Clock tile
 static lv_obj_t *tileClock, *clockClawd, *lblClockTime, *lblClockSec, *lblClockDate;
@@ -742,10 +743,11 @@ void ui_init() {
     tv = lv_tileview_create(scr);
     lv_obj_set_style_bg_color(tv, COL_BG, 0);
     lv_obj_set_scrollbar_mode(tv, LV_SCROLLBAR_MODE_OFF);
-    // Clock sits left of Usage; the device starts on Usage.
+    // Clock sits left of Usage; the device starts on Usage. The settings pages
+    // are a separate run: no swipe direction leads across from Usage.
     lv_obj_t *tClock = lv_tileview_add_tile(tv, 0, 0, LV_DIR_RIGHT);
-    lv_obj_t *t0 = lv_tileview_add_tile(tv, 1, 0, LV_DIR_LEFT | LV_DIR_RIGHT);
-    lv_obj_t *t1 = lv_tileview_add_tile(tv, 2, 0, LV_DIR_LEFT | LV_DIR_RIGHT);
+    lv_obj_t *t0 = lv_tileview_add_tile(tv, USAGE_TILE, 0, LV_DIR_LEFT);
+    lv_obj_t *t1 = lv_tileview_add_tile(tv, FIRST_SETTINGS_TILE, 0, LV_DIR_RIGHT);
     lv_obj_t *t2 = lv_tileview_add_tile(tv, 3, 0, LV_DIR_LEFT | LV_DIR_RIGHT);
     lv_obj_t *t3 = lv_tileview_add_tile(tv, 4, 0, LV_DIR_LEFT | LV_DIR_RIGHT);
     lv_obj_t *t4 = lv_tileview_add_tile(tv, 5, 0, LV_DIR_LEFT | LV_DIR_RIGHT);
@@ -757,7 +759,7 @@ void ui_init() {
     build_wifi(t3);
     build_battery(t4);
     build_info(t5);
-    lv_obj_set_tile_id(tv, 1, 0, LV_ANIM_OFF);
+    lv_obj_set_tile_id(tv, USAGE_TILE, 0, LV_ANIM_OFF);
 
     build_setup_layer();
 
@@ -1023,9 +1025,23 @@ void ui_show_hourly(time_t now) {
     lv_timer_set_repeat_count(hourlyTimer, 1);
 }
 
+// ---------------------------------------------------------------- settings pages
+
+static int mainTile = USAGE_TILE;   // page to go back to
+
+static int active_tile() { return lv_obj_get_x(lv_tileview_get_tile_act(tv)) / LCD_WIDTH; }
+
+bool ui_in_settings() { return active_tile() >= FIRST_SETTINGS_TILE; }
+
 void ui_open_settings() {
+    if (ui_in_settings()) return;
     hourly_close();
-    lv_obj_set_tile_id(tv, 2, 0, LV_ANIM_ON);
+    mainTile = active_tile();
+    lv_obj_set_tile_id(tv, FIRST_SETTINGS_TILE, 0, LV_ANIM_OFF);
+}
+
+void ui_close_settings() {
+    if (ui_in_settings()) lv_obj_set_tile_id(tv, mainTile, 0, LV_ANIM_OFF);
 }
 
 // ---------------------------------------------------------------- power animations
@@ -1258,7 +1274,7 @@ void ui_capture_screens() {
     wifiDemo = nullptr;
     wifiListVersion = UINT32_MAX;
     lastQr = "";
-    lv_obj_set_tile_id(tv, 1, 0, LV_ANIM_OFF);
+    lv_obj_set_tile_id(tv, USAGE_TILE, 0, LV_ANIM_OFF);
     Serial.println("SNAPDONE");
 }
 

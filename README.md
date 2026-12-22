@@ -74,15 +74,19 @@ If the gadget is on Wi-Fi but has no token, it shows a QR code for its settings 
 |---|---|
 | **PWR** tap | Turn the screen on or off |
 | **PWR** hold 2 s | Power off. Press PWR to power back on. |
-| **BOOT** tap | Refresh usage now |
-| **BOOT** double tap | Open the Settings page |
+| **BOOT** tap | Refresh usage now. In the settings pages, go back to Usage or Clock. |
+| **BOOT** double tap | Open the settings pages |
 | **BOOT** hold 3 s | Open the setup hotspot to add a Wi-Fi network or change the token or timezone. It closes after 5 idle minutes. |
 | Tap the screen | Wake the screen when it's off |
 | Swipe left / right | Move between pages |
 
-The gadget starts on **Usage**. Swipe right from there for the **Clock**, and left for the other pages:
+The gadget starts on **Usage**. Swipe right from there for the **Clock**.
 
-**Clock** ← **Usage** → **Settings** → **Sound & alerts** → **Wi-Fi** → **Battery** → **Device**
+The settings pages are separate, so you can't swipe into them by accident. Double tap **BOOT** to open them, then swipe between them:
+
+**Settings** → **Sound & alerts** → **Wi-Fi** → **Battery** → **Device**
+
+Tap **BOOT** once to go back. The gadget also goes back by itself when the screen dims or turns off.
 
 If the gadget ever hangs, holding PWR for 6 s forces it off.
 
@@ -172,7 +176,7 @@ The hint at the bottom is a reminder that holding **BOOT** for 3 s opens the set
 The gadget checks for a new release at startup and then every 6 hours, while it's on Wi-Fi.
 
 - When a newer version is available, the firmware line on the **Device** page becomes an orange **Update to x.y.z** pill.
-- With USB power connected, tap the pill to download and install the update over Wi-Fi. A progress ring shows the download. When it's finished, the gadget restarts on the new version.
+- With USB power connected, double tap BOOT, swipe to **Device** and tap the pill to download and install the update over Wi-Fi. A progress ring shows the download. When it's finished, the gadget restarts on the new version.
 - Your Wi-Fi networks, token and settings are kept.
 - USB power must be connected. On battery the pill shows as an orange outline and can't be tapped, and the Device page says **Connect power to update**.
 - Don't power it off while updating. If an update fails (e.g. Wi-Fi drops), the gadget keeps running the current version and you can try again.
@@ -202,7 +206,7 @@ You can also update from the [web installer](https://markab.github.io/claude-gad
 | **Token rejected** | The token was revoked or has expired (they last a year). Run `claude setup-token` again, hold BOOT 3 s and paste the new token. |
 | **Stuck on "Connecting to Wi-Fi"** | Check the network is 2.4 GHz and in range. Hold BOOT 3 s to re-enter the password or pick another network. |
 | **Can't join the setup hotspot** | Forget the Claude-Gadget network on your phone and join again. |
-| **Numbers look stale** | Tap BOOT to refresh now. Check the refresh interval on Sound & alerts. |
+| **Numbers look stale** | Tap BOOT on the Usage page to refresh now. Check the refresh interval on Sound & alerts. |
 | **No sound** | Check Sound is on and the volume is above 5% on Sound & alerts. |
 | **Computer doesn't see the board** | Use a data cable. Then start it in download mode: hold PWR 6 s to turn off, hold BOOT and press PWR to power on, release BOOT, and retry. |
 
