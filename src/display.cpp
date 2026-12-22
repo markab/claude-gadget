@@ -127,3 +127,5 @@ void display_wake() {
 
 bool display_is_awake() { return awake; }
 uint32_t display_last_touch_ms() { return lastTouch; }
+
+void display_note_activity() { lastTouch = millis(); }

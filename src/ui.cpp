@@ -1023,6 +1023,11 @@ void ui_show_hourly(time_t now) {
     lv_timer_set_repeat_count(hourlyTimer, 1);
 }
 
+void ui_open_settings() {
+    hourly_close();
+    lv_obj_set_tile_id(tv, 2, 0, LV_ANIM_ON);
+}
+
 // ---------------------------------------------------------------- power animations
 
 static lv_obj_t *powerLayer = nullptr;

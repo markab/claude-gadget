@@ -75,6 +75,7 @@ If the gadget is on Wi-Fi but has no token, it shows a QR code for its settings 
 | **PWR** tap | Turn the screen on or off |
 | **PWR** hold 2 s | Power off. Press PWR to power back on. |
 | **BOOT** tap | Refresh usage now |
+| **BOOT** double tap | Open the Settings page |
 | **BOOT** hold 3 s | Open the setup hotspot to add a Wi-Fi network or change the token or timezone. It closes after 5 idle minutes. |
 | Tap the screen | Wake the screen when it's off |
 | Swipe left / right | Move between pages |

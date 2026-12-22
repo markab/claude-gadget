@@ -16,4 +16,5 @@ void ui_show_updating(const char *version);
 void ui_set_update_progress(int pct);      // pumps LVGL; call from the OTA progress callback
 void ui_show_update_result(bool ok, const char *msg);  // blocking; removes the overlay on failure          // Clawd + time for 10 s, tap to dismiss
 void ui_mark_refreshing(uint32_t seq);     // footer says "Refreshing..." until the snapshot seq moves on
+void ui_open_settings();                   // jump to the Settings page
 void ui_flash_message(const char *msg);   // brief toast at the bottom of the screen

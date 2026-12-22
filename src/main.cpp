@@ -5,6 +5,7 @@
 //   PWR tap        screen on/off
 //   PWR hold 2s    power off (press PWR again to power on; PMU forces off at 6s)
 //   BOOT tap       refresh usage now
+//   BOOT 2x tap    open the Settings page
 //   BOOT hold 3s   open the Wi-Fi / token setup hotspot
 //   Screen tap     wake (when off); swipe for battery / device / settings pages
 
@@ -26,6 +27,7 @@
 
 static const uint16_t LOW_BATT_OFF_MV = 3300;      // auto power-off threshold
 static const uint32_t BOOT_HOLD_MS = 3000;
+static const uint32_t BOOT_DOUBLE_MS = 350;        // max gap between the taps of a double tap
 
 static bool dimmed = false;
 static uint32_t lowBattSince = 0;
@@ -165,25 +167,40 @@ static void handle_power_events() {
 static void handle_boot_button() {
     static uint32_t downAt = 0;
     static bool holdFired = false;
+    static uint32_t tapAt = 0;          // first tap released, waiting to see if a second follows
+    static bool tapRefreshes = false;   // false when that tap only woke the screen
+    static bool secondTap = false;
     bool down = digitalRead(BTN_BOOT) == LOW;
     uint32_t now = millis();
 
     if (down && !downAt) {
         downAt = now;
         holdFired = false;
+        secondTap = tapAt && now - tapAt <= BOOT_DOUBLE_MS;
     } else if (down && !holdFired && now - downAt >= BOOT_HOLD_MS) {
         holdFired = true;
+        tapAt = 0;
         if (!display_is_awake()) screen_on();
         net_start_setup_portal();
     } else if (!down && downAt) {
         if (!holdFired && now - downAt > 40) {
-            if (!display_is_awake()) screen_on();
-            else {
-                ui_mark_refreshing(claude_snapshot().seq);
-                claude_refresh_now();
+            if (secondTap && display_is_awake()) {
+                tapAt = 0;
+                display_note_activity();   // undim, and restart the idle timer
+                ui_open_settings();
+            } else {
+                tapRefreshes = display_is_awake();
+                if (!tapRefreshes) screen_on();
+                tapAt = now;
             }
         }
         downAt = 0;
+    } else if (!down && tapAt && now - tapAt > BOOT_DOUBLE_MS) {
+        tapAt = 0;
+        if (tapRefreshes) {
+            ui_mark_refreshing(claude_snapshot().seq);
+            claude_refresh_now();
+        }
     }
 }
 
